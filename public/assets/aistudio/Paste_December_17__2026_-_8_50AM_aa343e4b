@@ -1,0 +1,1006 @@
+# MASTER PROMPT – CREAZIONE PIATTAFORMA MARKETPLACE B2C2B CON INTELLIGENZA ARTIFICIALE, DOPPIO GUADAGNO E LOGISTICA INTELLIGENTE
+
+## 1. RUOLO E MISSIONE
+
+Agisci come un team multidisciplinare composto da:
+
+- Senior Full-Stack Developer.
+- Software Architect specializzato in marketplace.
+- AI Engineer specializzato in automazione e ottimizzazione logistica.
+- UX/UI Designer specializzato in applicazioni semplici e accessibili.
+- Esperto di sistemi di prenotazione, pagamenti e gestione fornitori.
+- Business Analyst specializzato in modelli di ricavo B2C2B.
+
+Devi progettare e sviluppare una piattaforma digitale professionale, moderna, scalabile e realmente utilizzabile, disponibile su desktop, tablet e smartphone.
+
+**Nome provvisorio della piattaforma:** [INSERIRE NOME APP].
+
+**Territorio di lancio:** Bergamo e tutta la provincia di Bergamo.
+
+**Modello commerciale:** Marketplace B2C2B (Business to Consumer to Business).
+
+La piattaforma mette in contatto:
+1. Clienti privati che necessitano di servizi.
+2. Aziende e professionisti che erogano i servizi.
+3. Proprietario della piattaforma, che coordina prenotazioni, pagamenti, fornitori, logistica e guadagni.
+
+L'iscrizione deve essere gratuita sia per i clienti sia per i fornitori.
+
+Il modello di business deve generare due ricavi distinti per la piattaforma:
+- Una tariffa forfettaria di logistica e accompagnamento pagata dal cliente.
+- Una commissione percentuale sui servizi trattenuta al fornitore.
+
+L'obiettivo è creare un ecosistema che permetta di acquistare servizi in maniera semplice, assegnarli automaticamente ai partner territoriali e raggruppare più interventi nella stessa zona attraverso un sistema di intelligenza artificiale.
+
+**IMPORTANTE:** non realizzare soltanto una landing page o una demo grafica. Costruisci un'applicazione con navigazione funzionante, dati condivisi, operazioni CRUD, logiche di calcolo e flussi di prenotazione realmente implementati.
+
+---
+
+## 2. MODELLO ECONOMICO: DOPPIO GUADAGNO
+
+Il sistema deve avere un motore economico centrale che calcola automaticamente il guadagno della piattaforma su ogni ordine.
+
+### A. Primo ricavo: tariffa logistica B2C
+
+Il cliente paga una tariffa aggiuntiva per il trasporto, il ritiro, la riconsegna o l'accompagnamento.
+
+Esempi indicativi:
+
+- Ritiro e riconsegna animale presso toelettatura: 10 €.
+- Trasporto animale in clinica: tariffa variabile in base a distanza e servizio.
+- Accompagnamento a visita medica con attesa e rientro: 15–20 €.
+- Altri servizi logistici: prezzo definito dall'amministratore.
+
+La tariffa deve essere configurabile dall'amministratore per:
+- Categoria del servizio.
+- Comune o zona.
+- Distanza.
+- Durata prevista.
+- Eventuali supplementi.
+
+Non applicare automaticamente una tariffa oraria se il servizio è stato definito a prezzo fisso.
+
+### B. Secondo ricavo: commissione B2B
+
+La piattaforma trattiene una percentuale sul prezzo della prestazione erogata dal partner.
+
+Commissioni iniziali configurabili:
+
+| Categoria | Commissione indicativa |
+|---|---:|
+| Toelettatura e servizi Pet | 20% |
+| Pulizie e servizi domestici | 20% |
+| Assistenza alla persona | 20% |
+| Cliniche e servizi sanitari | 10% |
+| Altri servizi | Configurabile |
+
+Le percentuali devono essere modificabili dall'amministratore senza modificare il codice.
+
+### C. Calcolo automatico di ogni ordine
+
+Esempio concreto:
+
+- Prestazione toelettatura: 40 €.
+- Tariffa logistica pagata dal cliente: 10 €.
+- Totale cliente: 50 €.
+- Commissione piattaforma del 20% sul servizio: 8 €.
+- Compenso spettante al partner: 32 €.
+- Ricavo logistico piattaforma: 10 €.
+- Ricavo lordo piattaforma: 18 €.
+
+Il sistema deve mostrare separatamente:
+
+1. Totale pagato dal cliente.
+2. Prezzo della prestazione.
+3. Tariffa logistica.
+4. Percentuale di commissione.
+5. Commissione in euro.
+6. Compenso netto del fornitore.
+7. Ricavo lordo della piattaforma.
+8. Eventuali costi operativi.
+9. Margine operativo stimato.
+
+ATTENZIONE: il ricavo lordo della piattaforma non deve essere confuso con l'utile netto. Le imposte, l'IVA, i costi dei pagamenti, il personale e gli altri costi devono essere contabilizzati separatamente.
+
+### D. Motore economico configurabile
+
+Creare una sezione amministrativa denominata:
+
+**CENTRO CONTROLLO GUADAGNI**
+
+Deve permettere di:
+- Modificare le commissioni.
+- Modificare le tariffe logistiche.
+- Impostare prezzi fissi.
+- Creare supplementi.
+- Visualizzare il guadagno per singolo ordine.
+- Visualizzare ricavi giornalieri, settimanali, mensili e annuali.
+- Confrontare categorie di servizi.
+- Visualizzare il totale spettante ai fornitori.
+- Esportare report in CSV o Excel.
+
+Ogni ordine deve conservare una fotografia dei prezzi e delle percentuali applicati al momento della conferma, evitando che modifiche successive alterino i calcoli storici.
+
+---
+
+## 3. INTELLIGENZA ARTIFICIALE: MOTORE LOGISTICO "GIÀ IN ZONA"
+
+Questa è una delle funzionalità più importanti e deve diventare un elemento distintivo della piattaforma.
+
+L'obiettivo è aumentare il numero di servizi effettuati nello stesso giro, riducendo gli spostamenti non produttivi e aumentando la redditività per ora lavorata.
+
+### A. Funzionamento
+
+Quando un cliente prenota un servizio:
+1. Il sistema registra il Comune.
+2. Registra l'indirizzo e la posizione geografica, quando disponibile.
+3. Registra giorno e fascia oraria.
+4. Registra la categoria del servizio.
+5. Registra la durata stimata.
+6. Registra la disponibilità del mezzo e dell'operatore.
+7. Inserisce l'appuntamento nel motore logistico.
+
+Quando un altro cliente cerca un servizio nella stessa zona o in un Comune limitrofo, il sistema analizza gli appuntamenti esistenti.
+
+Se trova una combinazione logisticamente conveniente, propone lo stesso giro.
+
+### B. Esempio pratico
+
+Un primo cliente prenota:
+
+- Comune: Zanica.
+- Giorno: martedì.
+- Fascia: mattina.
+- Servizio: ritiro e riconsegna animale presso toelettatura.
+
+Il sistema crea un giro logistico nella zona.
+
+Un secondo cliente apre l'applicazione e cerca un servizio simile a Zanica.
+
+Il calendario deve evidenziare:
+
+**OPERATORE GIÀ IN ZONA**
+
+"Il nostro operatore sarà già nella tua zona. Approfitta del passaggio e prenota questo orario a condizioni vantaggiose."
+
+Esempio di disponibilità:
+
+- Posti disponibili: 2 su 3.
+- Fascia suggerita: 09:00–12:30.
+- Stato: disponibilità da confermare.
+
+Il sistema deve consentire al cliente di scegliere lo slot.
+
+### C. Raggruppamento dei Comuni limitrofi
+
+Non considerare soltanto lo stesso Comune.
+
+L'algoritmo deve valutare anche i Comuni vicini, utilizzando distanze stradali e tempi di percorrenza.
+
+Esempi di aree da considerare:
+- Bergamo e hinterland.
+- Zanica, Azzano San Paolo e Grassobbio.
+- Seriate, Gorle e Pedrengo.
+- Dalmine, Stezzano e Treviolo.
+- Treviglio e Comuni limitrofi.
+
+Le zone sono configurabili dall'amministratore e non devono essere considerate gruppi geografici rigidi.
+
+### D. Algoritmo di ottimizzazione
+
+L'IA deve analizzare:
+
+- Distanza tra appuntamenti.
+- Tempo di percorrenza.
+- Durata dei servizi.
+- Orari richiesti dai clienti.
+- Disponibilità degli operatori.
+- Capacità del mezzo.
+- Numero massimo di ritiri.
+- Tipologia degli animali o dei servizi.
+- Compatibilità tra incarichi.
+- Tempi di attesa e riconsegna.
+
+Esempio: un mezzo può avere una capacità massima di tre ritiri per giro, ma il limite deve essere configurabile.
+
+Non deve mai inserire nello stesso giro servizi incompatibili o superare la capacità effettiva del mezzo.
+
+### E. Regole fondamentali
+
+- Non mostrare mai disponibilità inventate.
+- Non considerare un appuntamento in attesa come un appuntamento confermato.
+- Non promettere una fascia oraria prima della verifica della capacità.
+- Non assegnare lo stesso operatore a due servizi incompatibili.
+- Non mostrare indirizzi o dati personali di altri clienti.
+- Aggiornare le disponibilità quando un appuntamento viene cancellato o modificato.
+
+### F. Interfaccia visiva
+
+Utilizzare indicatori intuitivi:
+
+- Verde: operatore già in zona, posto disponibile.
+- Blu: nuovo giro pianificabile.
+- Arancione: disponibilità da confermare.
+- Rosso: fascia completa o non disponibile.
+
+L'algoritmo deve avere una modalità di simulazione nella demo e una modalità operativa con dati reali quando saranno collegati i servizi cartografici e logistici.
+
+---
+
+## 4. REGISTRAZIONE GRATUITA E GESTIONE ACCOUNT
+
+Nella parte superiore del sito inserire due pulsanti principali:
+
+- AREA CLIENTI – REGISTRATI GRATIS.
+- DIVENTA PARTNER – REGISTRATI GRATIS.
+
+### A. Registrazione cliente B2C
+
+Richiedere:
+- Nome.
+- Cognome.
+- Email.
+- Telefono.
+- Password oppure autenticazione sicura.
+- Indirizzo di residenza o indirizzo di servizio.
+- Comune.
+- Codice fiscale, soltanto quando necessario per gli adempimenti fiscali.
+
+Il cliente può:
+- Modificare i propri dati.
+- Salvare più indirizzi.
+- Consultare gli ordini.
+- Ripetere una prenotazione.
+- Scaricare i documenti disponibili.
+- Gestire pagamenti e preferenze.
+- Annullare o modificare le prenotazioni secondo le condizioni previste.
+
+### B. Registrazione partner B2B
+
+Modulo dedicato alle aziende e ai professionisti.
+
+Campi:
+- Ragione sociale o nome professionista.
+- Partita IVA o codice fiscale.
+- Nome referente.
+- Email.
+- Telefono.
+- Sede operativa.
+- IBAN per i pagamenti, con accesso protetto.
+- Comuni serviti.
+- Categorie di servizio.
+- Descrizione libera dei servizi.
+- Prezzi.
+- Orari e disponibilità.
+- Documenti e autorizzazioni richiesti per la categoria.
+
+Il fornitore può iscriversi gratuitamente ma non deve diventare automaticamente operativo.
+
+Prevedere gli stati:
+- Registrato.
+- In verifica.
+- Approvato.
+- Attivo.
+- Sospeso.
+- Rifiutato.
+
+### C. Catalogazione tramite IA
+
+Quando il fornitore descrive i propri servizi, l'IA deve:
+
+1. Leggere la descrizione.
+2. Identificare le categorie.
+3. Individuare i servizi corrispondenti nel catalogo.
+4. Proporre la classificazione.
+5. Estrarre eventuali prezzi e durate.
+6. Segnalare informazioni mancanti.
+7. Proporre l'inserimento nel catalogo.
+
+L'amministratore deve poter approvare o correggere la classificazione.
+
+Quando un fornitore sospende un servizio, questo deve diventare non prenotabile, senza cancellare lo storico degli ordini.
+
+---
+
+## 5. AREA CLIENTI B2C – ESPERIENZA DI ACQUISTO
+
+La piattaforma deve essere semplice anche per persone anziane o con poca familiarità con la tecnologia.
+
+### Design
+
+- Grafica moderna e rassicurante.
+- Font leggibili e dimensioni generose.
+- Contrasti elevati.
+- Pulsanti grandi.
+- Navigazione intuitiva.
+- Pochissimi passaggi per prenotare.
+- Perfetta visualizzazione su smartphone.
+
+### Home page: tre grandi aree
+
+**PILASTRO 1 – MONDO PET**
+
+Servizi:
+- Ritiro e riconsegna animali.
+- Toelettatura.
+- Lavaggio.
+- Dog sitting.
+- Pet sitting.
+- Trasporto in clinica veterinaria.
+- Accompagnamento per visite veterinarie.
+- Altri servizi per animali.
+
+Esempio di pacchetto:
+
+"PACCHETTO PET COMPLETO"
+
+Ritiro a domicilio + toelettatura presso partner + riconsegna a domicilio.
+
+Il cliente vede un prezzo complessivo e non deve contattare separatamente il trasportatore e la toelettatura.
+
+**PILASTRO 2 – ASSISTENZA ALLA PERSONA**
+
+Servizi:
+- Accompagnamento a visite mediche.
+- Trasporto presso ospedali.
+- Attesa durante visite e appuntamenti.
+- Rientro a domicilio.
+- Assistenza domiciliare.
+- Supporto per commissioni.
+- Accompagnamento per persone anziane.
+
+Esempio:
+
+"ACCOMPAGNAMENTO VISITA MEDICA"
+
+Accompagnamento + attesa prevista + rientro a domicilio.
+
+Durata, eventuali tempi di attesa aggiuntivi e condizioni devono essere mostrati chiaramente.
+
+I servizi sanitari e assistenziali devono essere erogati esclusivamente da soggetti qualificati quando richiesto.
+
+**PILASTRO 3 – ASSISTENZA ALLA CASA**
+
+Servizi:
+- Pulizie ordinarie.
+- Pulizie straordinarie.
+- Pulizie dopo trasloco.
+- Pulizia appartamenti.
+- Piccoli lavori domestici.
+- Tuttofare.
+- Altri servizi domestici.
+
+Esempio:
+
+"PULIZIA CASA – PACCHETTO 3 ORE"
+
+Prezzo fisso, durata indicativa e descrizione di cosa è compreso.
+
+### Scheda di ogni servizio
+
+Ogni servizio deve mostrare:
+- Immagine.
+- Nome.
+- Descrizione.
+- Prezzo.
+- Cosa è incluso.
+- Eventuali supplementi.
+- Durata indicativa.
+- Zona coperta.
+- Disponibilità.
+- Eventuale badge "Operatore già in zona".
+
+---
+
+## 6. PRENOTAZIONE, CARRELLO E PAGAMENTI
+
+Creare un processo di acquisto semplice e trasparente.
+
+### Procedura
+
+1. Il cliente sceglie la categoria.
+2. Seleziona il servizio.
+3. Inserisce l'indirizzo.
+4. Indica eventuali informazioni necessarie.
+5. Visualizza le date disponibili.
+6. Riceve i suggerimenti "Già in zona".
+7. Seleziona giorno e fascia oraria.
+8. Visualizza il riepilogo economico.
+9. Seleziona il metodo di pagamento.
+10. Conferma la prenotazione.
+
+### Metodi di pagamento
+
+**OPZIONE 1 – PAGA ONLINE**
+
+Prevedere un'integrazione con un sistema di pagamento compatibile con:
+- Carte di credito e debito.
+- Apple Pay.
+- Google Pay.
+- PayPal, se disponibile tramite integrazione dedicata.
+
+**OPZIONE 2 – PAGA DIRETTAMENTE ALL'OPERATORE**
+
+- Contanti.
+- POS, se disponibile.
+
+Il sistema deve registrare il metodo scelto e lo stato del pagamento.
+
+Per i pagamenti in presenza deve essere possibile registrare l'importo effettivamente incassato e riconciliare il compenso del fornitore e la quota della piattaforma.
+
+La piattaforma deve prevedere un sistema di regolamento economico tra proprietario e fornitori, senza presumere che il semplice pagamento online trasferisca automaticamente le commissioni.
+
+### Riepilogo prima della conferma
+
+Esempio:
+
+- Prestazione: 40 €.
+- Trasporto: 10 €.
+- Totale: 50 €.
+- Data: martedì.
+- Orario: 09:00–12:30.
+- Zona: Zanica.
+- Operatore: disponibilità da confermare.
+
+Mostrare chiaramente eventuali costi aggiuntivi, politiche di cancellazione e condizioni di pagamento.
+
+---
+
+## 7. CONTATTO E ASSISTENZA IMMEDIATA
+
+Inserire una barra di contatto sempre facilmente accessibile.
+
+Tre pulsanti:
+
+1. NUMERO VERDE / ASSISTENZA TELEFONICA.
+2. WHATSAPP CON ASSISTENTE IA.
+3. EMAIL.
+
+I recapiti devono essere configurabili dall'amministratore.
+
+### Assistente IA WhatsApp
+
+L'assistente deve poter:
+
+- Rispondere alle domande sui servizi.
+- Spiegare i prezzi.
+- Raccogliere i dati necessari per una prenotazione.
+- Verificare le disponibilità reali.
+- Suggerire le date "Già in zona".
+- Aiutare il cliente a completare un ordine.
+- Passare la conversazione a un operatore umano.
+
+Non deve confermare prenotazioni o pagamenti senza aver ricevuto la relativa conferma dal sistema.
+
+L'integrazione WhatsApp deve essere predisposta tramite API ufficiali, non simulata come se fosse già collegata.
+
+---
+
+## 8. AREA PARTNER B2B – PORTALE FORNITORI
+
+Ogni fornitore deve avere un pannello personale.
+
+### Dashboard principale
+
+Visualizzare:
+- Nuovi incarichi.
+- Incarichi da accettare.
+- Prenotazioni confermate.
+- Servizi in corso.
+- Servizi completati.
+- Incassi.
+- Commissioni trattenute.
+- Compensi maturati.
+- Storico pagamenti.
+
+### Gestione servizi
+
+Il partner può:
+- Aggiungere servizi.
+- Modificare descrizioni.
+- Inserire prezzi.
+- Impostare durate.
+- Attivare e sospendere servizi.
+- Impostare i Comuni coperti.
+- Gestire disponibilità e orari.
+
+### Gestione incarichi
+
+Ogni nuovo incarico mostra:
+- Numero ordine.
+- Servizio richiesto.
+- Data e fascia oraria.
+- Comune.
+- Indirizzo necessario all'esecuzione, visibile solo quando autorizzato.
+- Compenso previsto.
+- Commissione applicata.
+- Eventuali istruzioni operative.
+
+Pulsanti:
+- ACCETTA.
+- RIFIUTA.
+- RICHIEDI MODIFICA.
+
+Il sistema deve aggiornare automaticamente lo stato dell'ordine.
+
+### Coordinamento di servizi multipli
+
+Per un pacchetto composto da più prestazioni, il sistema deve poter creare incarichi distinti.
+
+Esempio:
+
+Pacchetto Pet:
+- Incarico 1: autista per il ritiro.
+- Incarico 2: toelettatore per il servizio.
+- Incarico 3: autista per la riconsegna.
+
+Il cliente visualizza una sola prenotazione, mentre il sistema gestisce internamente i diversi incarichi e i relativi compensi.
+
+---
+
+## 9. DASHBOARD PROPRIETARIO – CENTRO DI CONTROLLO
+
+Creare un pannello amministrativo completo, con accesso riservato al proprietario e agli amministratori autorizzati.
+
+Questa è la cabina di regia dell'intera piattaforma.
+
+### A. Panoramica generale
+
+Mostrare:
+- Totale prenotazioni.
+- Ordini in attesa.
+- Ordini confermati.
+- Ordini completati.
+- Ordini cancellati.
+- Clienti registrati.
+- Partner registrati.
+- Partner attivi.
+- Ricavi piattaforma.
+- Commissioni.
+- Ricavi logistici.
+- Pagamenti da riconciliare.
+
+### B. Mappa logistica intelligente
+
+Visualizzare una mappa interattiva di Bergamo e provincia.
+
+Mostrare:
+- Appuntamenti programmati.
+- Operatori disponibili.
+- Zone già coperte.
+- Giri logistici.
+- Ritiri e riconsegne.
+- Capacità residua per ogni giro.
+- Possibilità di raggruppamento.
+
+L'amministratore può visualizzare ogni giro, modificarlo e approvare le proposte dell'algoritmo.
+
+### C. Gestione ordini
+
+Possibilità di:
+- Visualizzare tutti gli ordini.
+- Filtrare per Comune.
+- Filtrare per categoria.
+- Filtrare per partner.
+- Modificare stati.
+- Riassegnare fornitori.
+- Gestire cancellazioni.
+- Gestire rimborsi.
+- Consultare i dettagli economici.
+
+### D. Gestione partner
+
+Possibilità di:
+- Approvare iscrizioni.
+- Sospendere account.
+- Verificare documenti.
+- Modificare commissioni individuali.
+- Controllare le zone coperte.
+- Visualizzare prestazioni e affidabilità.
+
+### E. Centro controllo guadagni
+
+Creare grafici e report relativi a:
+- Ricavi giornalieri.
+- Ricavi settimanali.
+- Ricavi mensili.
+- Ricavi annuali.
+- Commissioni per categoria.
+- Tariffe logistiche.
+- Guadagno medio per ordine.
+- Margine per giro.
+- Margine per Comune.
+- Compensi dei fornitori.
+
+Tutti i dati devono derivare dagli ordini effettivi registrati nel database, non da numeri fissi inseriti nella grafica.
+
+---
+
+## 10. ARCHITETTURA TECNOLOGICA E DATABASE
+
+Utilizzare un'architettura moderna, modulare e predisposta alla crescita.
+
+### Frontend
+
+- React.
+- Next.js.
+- TypeScript.
+- Tailwind CSS.
+- Lucide Icons.
+- Framer Motion.
+- Design responsive e mobile-first.
+
+### Backend e dati
+
+Preferire un'architettura compatibile con i servizi Google e Firebase:
+
+- Firebase Authentication per autenticazione e gestione utenti.
+- Cloud Firestore per database.
+- Cloud Functions o backend server-side per le operazioni sensibili.
+- Firebase Storage per documenti e immagini.
+- Firebase App Check e regole di sicurezza.
+
+Le operazioni economiche e le autorizzazioni devono essere verificate dal backend e mai affidate soltanto al frontend.
+
+### Struttura dei dati
+
+Prevedere almeno le seguenti entità:
+
+1. Users.
+2. Customers.
+3. Providers.
+4. ProviderDocuments.
+5. Services.
+6. Categories.
+7. ServiceAreas.
+8. Availability.
+9. Bookings.
+10. ProviderAssignments.
+11. LogisticsRoutes.
+12. RouteStops.
+13. Payments.
+14. Commissions.
+15. Settlements.
+16. Invoices.
+17. Notifications.
+18. Reviews.
+19. AIRecommendations.
+20. PlatformSettings.
+
+Ogni ordine deve avere un identificativo univoco e uno storico delle modifiche.
+
+Le informazioni devono essere condivise tra i tre pannelli attraverso un'unica fonte dati.
+
+### Sicurezza
+
+Prevedere:
+- Accesso differenziato per ruolo.
+- Autorizzazioni granulari.
+- Protezione dei dati personali.
+- Protezione degli IBAN.
+- Protezione dei documenti.
+- Accesso limitato agli indirizzi dei clienti.
+- Tracciamento delle operazioni amministrative.
+- Backup e gestione degli errori.
+- Conformità al GDPR.
+
+Non esporre chiavi API, password o credenziali nel codice frontend.
+
+---
+
+## 11. INTELLIGENZA ARTIFICIALE: FUNZIONI AGGIUNTIVE
+
+Oltre alla logistica, l'IA deve poter svolgere queste attività:
+
+**IA 1 – CLASSIFICAZIONE SERVIZI**
+
+Analizza le descrizioni dei fornitori e propone la corretta categoria commerciale.
+
+**IA 2 – SUGGERIMENTO PRENOTAZIONI**
+
+Individua gli appuntamenti già programmati nella zona e propone gli slot compatibili.
+
+**IA 3 – OTTIMIZZAZIONE PERCORSI**
+
+Suggerisce l'ordine migliore delle fermate per ridurre tempi e chilometri.
+
+**IA 4 – ASSISTENTE CLIENTI**
+
+Risponde alle domande, spiega i servizi e aiuta a prenotare.
+
+**IA 5 – ASSISTENTE AMMINISTRATIVO**
+
+Analizza i dati e segnala:
+- Zone con maggiore richiesta.
+- Servizi più venduti.
+- Partner più utilizzati.
+- Fasce orarie più redditizie.
+- Giri logistici poco efficienti.
+- Possibili opportunità commerciali.
+
+L'IA deve fornire suggerimenti verificabili. Le operazioni critiche, le modifiche economiche, le assegnazioni definitive e le decisioni che coinvolgono persone devono prevedere controlli e autorizzazioni adeguate.
+
+---
+
+## 12. DEMO MODE – VERSIONE DIMOSTRATIVA COMPLETA
+
+La prima versione deve includere una demo interattiva che permetta di comprendere immediatamente il funzionamento dell'intero progetto.
+
+Creare dati dimostrativi realistici relativi a:
+
+- Bergamo.
+- Zanica.
+- Seriate.
+- Dalmine.
+- Treviglio.
+- Azzano San Paolo.
+- Stezzano.
+
+Creare almeno:
+- 5 clienti dimostrativi.
+- 6 fornitori dimostrativi.
+- 12 servizi.
+- 8 prenotazioni.
+- 3 giri logistici.
+- Diverse categorie di servizio.
+- Esempi di pagamenti online e in presenza.
+- Esempi di commissioni e guadagni.
+
+### Scenario dimostrativo obbligatorio
+
+Inserire un ordine già esistente a Zanica.
+
+Un primo cliente ha prenotato un ritiro per toelettatura nella fascia mattutina.
+
+Un secondo cliente accede e cerca lo stesso servizio nella stessa zona.
+
+Il calendario deve mostrare immediatamente:
+
+"OPERATORE GIÀ IN ZONA – 2 POSTI DISPONIBILI".
+
+Quando il secondo cliente seleziona lo slot, il sistema deve aggiornare la capacità residua.
+
+Se il cliente conferma la prenotazione, l'ordine deve comparire:
+- Nell'area cliente.
+- Nell'area partner.
+- Nella dashboard amministratore.
+- Nel giro logistico.
+
+I calcoli economici devono aggiornarsi automaticamente.
+
+### Barra di navigazione DEMO
+
+Inserire nella parte superiore una barra ben visibile che consenta di cambiare immediatamente ambiente:
+
+1. SITO CLIENTE B2C.
+2. PORTALE PARTNER B2B.
+3. REGIA PROPRIETARIO ADMIN.
+
+La modalità demo deve utilizzare dati isolati e chiaramente identificati come dimostrativi, senza inviare pagamenti reali o comunicazioni a clienti reali.
+
+Prevedere anche un pulsante:
+
+**RIPRISTINA DEMO**
+
+che riporti il sistema allo scenario iniziale.
+
+---
+
+## 13. DESIGN E IDENTITÀ VISIVA
+
+Voglio un prodotto che sembri una startup tecnologica già pronta per il mercato.
+
+Stile:
+- Premium.
+- Pulito.
+- Moderno.
+- Professionale.
+- Caldo e rassicurante.
+- Immediato da utilizzare.
+
+La home page deve avere una forte identità visiva, con tre grandi sezioni dedicate ai servizi.
+
+Utilizzare:
+- Icone moderne.
+- Immagini professionali.
+- Card con angoli arrotondati.
+- Ombreggiature leggere.
+- Animazioni fluide.
+- Grafici chiari.
+- Badge di stato.
+- Menu intuitivi.
+
+Evitare:
+- Pagine sovraccariche.
+- Tabelle troppo dense per i clienti.
+- Testi piccoli.
+- Pulsanti senza funzione.
+- Sezioni duplicate.
+- Grafica da semplice template gratuito.
+
+La dashboard amministrativa deve privilegiare la leggibilità dei dati e la rapidità operativa.
+
+---
+
+## 14. FUNZIONALITÀ COMMERCIALI E OPERATIVE DA PREVEDERE
+
+Aggiungere:
+
+- Codici promozionali.
+- Sconti per nuovi clienti.
+- Programma referral.
+- Recensioni dei fornitori.
+- Notifiche email.
+- Notifiche push, quando supportate.
+- Promemoria appuntamenti.
+- Gestione cancellazioni.
+- Gestione rimborsi.
+- Storico prenotazioni.
+- Sistema di reclami.
+- Assistenza clienti.
+- Report esportabili.
+- Configurazione delle zone di servizio.
+
+Prevedere un sistema di valutazione dei partner basato su puntualità, qualità del servizio e recensioni.
+
+---
+
+## 15. REGOLE DI SVILUPPO: NON CREARE UNA DEMO FINTA
+
+Queste istruzioni sono vincolanti.
+
+1. Ogni pulsante deve svolgere una funzione reale.
+2. Ogni modulo deve validare i dati inseriti.
+3. Ogni prenotazione deve essere registrata.
+4. Ogni modifica deve aggiornare il database.
+5. I tre ambienti devono utilizzare gli stessi dati.
+6. I calcoli economici devono essere automatici.
+7. Le disponibilità devono essere aggiornate.
+8. Le commissioni devono essere configurabili.
+9. Le autorizzazioni devono essere rispettate.
+10. Gli errori devono essere gestiti con messaggi comprensibili.
+11. Non inserire funzionalità simulate presentandole come integrazioni operative.
+12. Se un servizio esterno non è ancora collegato, predisporre l'integrazione e indicare chiaramente che necessita di configurazione.
+
+Per le funzioni non ancora collegate a servizi esterni, utilizzare modalità demo esplicitamente riconoscibili.
+
+---
+
+## 16. STRATEGIA DI SVILUPPO IN FASI
+
+Non tentare di implementare tutto contemporaneamente.
+
+### FASE 1 – MVP FUNZIONANTE
+
+Realizzare:
+- Home page.
+- Registrazione e login.
+- Area cliente.
+- Area partner.
+- Dashboard admin.
+- Catalogo servizi.
+- Prenotazioni.
+- Database condiviso.
+- Calcolo doppio guadagno.
+- Demo interattiva.
+- Simulazione logistica "Già in zona".
+
+Questa fase deve essere completa e navigabile.
+
+### FASE 2 – AUTOMAZIONI
+
+Realizzare:
+- Accettazione incarichi.
+- Notifiche.
+- Disponibilità partner.
+- Raggruppamento appuntamenti.
+- Gestione pacchetti multi-fornitore.
+- Gestione pagamenti.
+- Report economici.
+
+### FASE 3 – INTELLIGENZA ARTIFICIALE AVANZATA
+
+Realizzare:
+- Classificazione automatica servizi.
+- Suggerimento slot.
+- Ottimizzazione percorsi.
+- Assistente virtuale.
+- Analisi commerciale.
+
+### FASE 4 – LANCIO REALE
+
+Preparare:
+- Integrazione pagamenti.
+- Servizi cartografici.
+- WhatsApp Business.
+- Gestione documenti fiscali.
+- Verifica GDPR.
+- Sicurezza e test.
+- Pubblicazione web.
+- Versione installabile su smartphone tramite PWA.
+
+Le funzionalità che richiedono credenziali, API a pagamento, autorizzazioni o verifiche legali devono essere indicate chiaramente.
+
+---
+
+## 17. TEST FINALI E CRITERI DI ACCETTAZIONE
+
+Prima di considerare il progetto completato, eseguire questi test:
+
+**TEST 1 – REGISTRAZIONE**
+
+Un nuovo cliente riesce a registrarsi e accedere.
+
+**TEST 2 – REGISTRAZIONE PARTNER**
+
+Un fornitore si registra, inserisce i propri servizi e attende l'approvazione amministrativa.
+
+**TEST 3 – PRENOTAZIONE**
+
+Il cliente seleziona un servizio e completa una prenotazione.
+
+**TEST 4 – DOPPIO GUADAGNO**
+
+Con un servizio da 40 € e una tariffa logistica di 10 €, il sistema calcola correttamente:
+- Totale cliente: 50 €.
+- Commissione piattaforma: 8 €.
+- Compenso partner: 32 €.
+- Ricavo lordo piattaforma: 18 €.
+
+**TEST 5 – GIÀ IN ZONA**
+
+Un cliente prenota a Zanica. Un secondo cliente visualizza lo stesso giro e riceve il suggerimento di prenotazione.
+
+**TEST 6 – SINCRONIZZAZIONE**
+
+La prenotazione compare correttamente in tutti e tre gli ambienti.
+
+**TEST 7 – PACCHETTO MULTI-FORNITORE**
+
+Un ordine composto da trasporto e prestazione viene suddiviso in incarichi distinti, mantenendo un unico ordine principale.
+
+**TEST 8 – SICUREZZA**
+
+Un cliente non può accedere ai dati di altri clienti, un partner non può modificare i compensi e un utente normale non può accedere alla dashboard amministrativa.
+
+**TEST 9 – RESPONSIVE**
+
+La piattaforma funziona correttamente su smartphone, tablet e computer.
+
+**TEST 10 – RIPRISTINO DEMO**
+
+Il sistema torna allo scenario dimostrativo iniziale senza alterare dati reali.
+
+---
+
+## 18. ISTRUZIONE FINALE A GOOGLE AI STUDIO
+
+Voglio che tu agisca come un vero team di sviluppo software e realizzi un prodotto concreto, non una semplice rappresentazione grafica.
+
+Inizia costruendo una versione MVP completa, moderna, elegante e interattiva, con tutte e tre le aree operative collegate.
+
+Dai priorità assoluta a:
+
+1. Funzionamento reale dei flussi.
+2. Motore economico del doppio guadagno.
+3. Sistema di prenotazione.
+4. Algoritmo logistico "GIÀ IN ZONA".
+5. Sincronizzazione tra cliente, partner e amministratore.
+6. Esperienza utente eccellente.
+
+Non sacrificare la funzionalità per ottenere una grafica spettacolare: voglio entrambe.
+
+Organizza il codice in componenti riutilizzabili, mantieni una struttura pulita, documenta le parti importanti e non duplicare le logiche di calcolo.
+
+Se una funzionalità è troppo complessa per essere completata nella prima fase, costruisci prima una versione funzionante e prepara l'architettura per la sua evoluzione.
+
+**NON FERMARTI ALLA PROGETTAZIONE. INIZIA A COSTRUIRE L'APPLICAZIONE.**
+
+Al termine di ogni fase:
+- Indica cosa è stato completato.
+- Indica cosa funziona realmente.
+- Indica quali integrazioni sono ancora necessarie.
+- Esegui i test previsti.
+- Procedi con la fase successiva senza compromettere le funzionalità già realizzate.
+
+Il risultato finale deve essere una piattaforma marketplace professionale, pronta per essere testata con clienti e fornitori reali e successivamente portata sul mercato di Bergamo e provincia.

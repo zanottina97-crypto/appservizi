@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Account base dell'utente autenticato sulla piattaforma BergamoVicina",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["customer", "partner", "admin"] },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "CustomerPrivateInfo": {
+      "title": "CustomerPrivateInfo",
+      "description": "Dati personali sensibili del cliente (PII isolata in sottocollezione)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "municipality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "street": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "taxCode": { "type": "string", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "phone", "municipality", "street", "updatedAt"]
+    },
+    "ProviderPublic": {
+      "title": "ProviderPublic",
+      "description": "Profilo pubblico del partner territoriale approvato",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "municipality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["registrato", "in_verifica", "approvato", "attivo", "sospeso", "rifiutato"] },
+        "rating": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "businessName", "municipality", "status", "createdAt", "updatedAt"]
+    },
+    "ProviderPrivateFinance": {
+      "title": "ProviderPrivateFinance",
+      "description": "Dati fiscali e bancari riservati del partner (IBAN, P.IVA, documenti)",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vatOrTaxCode": { "type": "string", "minLength": 11, "maxLength": 20 },
+        "iban": { "type": "string", "minLength": 15, "maxLength": 34 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "vatOrTaxCode", "iban", "updatedAt"]
+    },
+    "ServiceCatalogItem": {
+      "title": "ServiceCatalogItem",
+      "description": "Servizio pubblicato nel catalogo marketplace",
+      "type": "object",
+      "properties": {
+        "providerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pillar": { "type": "string", "enum": ["pet", "persona", "casa", "sanita"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "basePrice": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["providerId", "ownerUid", "pillar", "title", "basePrice", "active", "updatedAt"]
+    },
+    "BookingRecord": {
+      "title": "BookingRecord",
+      "description": "Prenotazione cliente con snapshot economico e assegnazioni",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "providerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "municipality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["in_attesa", "confermato", "in_corso", "completato", "cancellato"] },
+        "customerTotal": { "type": "number" },
+        "platformGrossRevenue": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerUid", "providerUid", "serviceId", "municipality", "status", "customerTotal", "platformGrossRevenue", "createdAt", "updatedAt"]
+    },
+    "LogisticsRouteSummary": {
+      "title": "LogisticsRouteSummary",
+      "description": "Giro logistico pubblico privo di PII per calcolo disponibilità Già in Zona",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "primaryMunicipality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "timeSlot": { "type": "string", "enum": ["09:00-12:30", "14:00-17:30"] },
+        "maxCapacity": { "type": "integer" },
+        "bookedCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "primaryMunicipality", "date", "timeSlot", "maxCapacity", "bookedCount", "updatedAt"]
+    },
+    "PlatformSettingsRecord": {
+      "title": "PlatformSettingsRecord",
+      "description": "Configurazione tariffe logistiche e commissioni B2B",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "defaultVehicleCapacity": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "defaultVehicleCapacity", "updatedAt"]
+    },
+    "WorkspaceSync": {
+      "title": "WorkspaceSync",
+      "description": "Stato sincronizzato dello spazio di lavoro autenticato",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Profili utente base con ruolo controllato"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/CustomerPrivateInfo" },
+      "description": "Dati personali privati del cliente (PII isolata)"
+    },
+    "/providers/{providerId}": {
+      "schema": { "$ref": "#/entities/ProviderPublic" },
+      "description": "Anagrafica pubblica partner e stato approvazione"
+    },
+    "/providers/{providerId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ProviderPrivateFinance" },
+      "description": "IBAN, partita IVA e documenti riservati del partner"
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceCatalogItem" },
+      "description": "Catalogo servizi B2C2B"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/BookingRecord" },
+      "description": "Prenotazioni clienti con stato e snapshot economico"
+    },
+    "/logisticsRoutes/{routeId}": {
+      "schema": { "$ref": "#/entities/LogisticsRouteSummary" },
+      "description": "Giri logistici aggregati senza dati personali clienti"
+    },
+    "/platformSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettingsRecord" },
+      "description": "Impostazioni economiche e tariffe della piattaforma"
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSync" },
+      "description": "Sincronizzazione stato operativo dell'utente autenticato"
+    }
+  }
+}

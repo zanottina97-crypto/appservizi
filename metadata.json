@@ -1,0 +1,6 @@
+{
+  "name": "BergamoVicina",
+  "description": "Marketplace B2C2B per servizi Pet, Assistenza alla Persona e Casa a Bergamo e provincia con motore economico a doppio guadagno e logistica intelligente Già in Zona.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
